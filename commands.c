@@ -39,7 +39,6 @@ void showHelp(void) {
     printf("█▒%-75s█▒\n", "games              - open the game selection menu");
     printf("█▒%-75s█▒\n", "snake              - play the bundled snake (lavander_games)");
     printf("█▒%-75s█▒\n", "tetris             - play the bundled tetris (lavander_games)");
-    printf("█▒%-75s█▒\n", "wildbound          - not implemented yet");
     printf("██████████████████████████████████████████████████████████████████████████████▒\n");
     printf(" ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\n");
     resetColor();

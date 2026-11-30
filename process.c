@@ -75,13 +75,6 @@ void GameSelectionScreenWithDefault(const char *default_input)
             printf("█▒  █          █                 █          █                █▒\n");
             printf("█▒  ████████████  TYPE: PUZZLE   ████████████  TYPE: PUZZLE  █▒\n");
             printf("█▒                                                           █▒\n");
-            printf("█▒  ████████████  FANTASY WORLD     ╔══════════════════╗     █▒\n");
-            printf("█▒  █          █  SET IN              GAME SELECTION:        █▒\n");
-            printf("█▒  █ WILDBOUND█  LONGIOBIOBOR                               █▒\n");
-            printf("█▒  █          █                      BY PRESSING 1, 2       █▒\n");
-            printf("█▒  ████████████  TYPE: FANTASY       OR 3 USER SELECT       █▒\n");
-            printf("█▒                                    A GAME OF CHOICE       █▒\n");
-            printf("█▒                                  ╚══════════════════╝     █▒\n");
             printf("█▒                                                           █▒\n");
             printf("█▒  TO LEAVE GAME PRESS 'q'                                  █▒\n");
             printf("█▒                                                           █▒\n");

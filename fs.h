@@ -13,10 +13,10 @@
  * directories several levels deep without ever leaving the sandbox.
  */
 
-#define FS_MAX_PATH      512
-#define FS_MAX_ENTRIES   1024
-#define FS_MAX_EDIT_LINES 1000
-#define FS_MAX_EDIT_LINE  241  /* 240 chars + NUL */
+#define FS_MAX_PATH       512
+#define FS_MAX_ENTRIES    224
+#define FS_MAX_EDIT_LINES 16
+#define FS_MAX_EDIT_LINE  249  /* 248 chars + NUL */
 
 /* Creates the default directory. Called once at startup. */
 void fs_init(void);
@@ -26,10 +26,18 @@ const char *fs_cwd(void);
 
 /*
  * Runs a filesystem command (mkdir, rmdir, rm, ls, dir, cd, pwd, touch,
- * cat, write, edit, mv).
+ * cat, write, edit, ste, mv).
  * Returns 1 when the input was handled by this module, 0 when it is not
  * a filesystem command and must be processed elsewhere.
  */
 int fs_handle_command(const char *input);
 
+/*
+ * Validates and resolves a file path for external modules like ste.
+ * Returns 0 on success (sets exists_out to 1 if file exists), -1 on error.
+ */
+int fs_resolve_file(const char *arg, char *native_out, size_t native_size,
+                    char *display_out, size_t display_size, int *exists_out);
+
 #endif /* LAVANDER_FS_H */
+

@@ -19,7 +19,6 @@ void bootScreen(void) {
 
 void loadingScreen(void) {
     int i;
-    system("ffplay -nodisp -autoexit -loglevel quiet booting_sound.mp3 &");
     clearScreen();
     setColor();
     printf("\n\n");

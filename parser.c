@@ -110,7 +110,6 @@ void process_command(const char *input, int *running) {
     }
     else if (strcmp(input, "exit") == 0 || strcmp(input, "leave") == 0) {
         
-        system("ffplay -nodisp -autoexit -loglevel quiet turning_off_sound.mp3 &");
         clearScreen();
         setColor();
         printf("███████████████████████████████████████████████████████\n");
@@ -124,7 +123,7 @@ void process_command(const char *input, int *running) {
         printf(" ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\n");
         for (int i = 0; i < 5; i++) {
         platform_sleep_ms(1000);
-        printf("");
+        printf(".");
         fflush(stdout);
     }
 
