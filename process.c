@@ -101,17 +101,19 @@ void GameSelectionScreenWithDefault(const char *default_input)
 
         if (strcmp(input, "1") == 0 || strcmp(input, "tetris") == 0) {
             launch_tetris_game();
+            printf("[GAME] Press 'q' to return.\n");
+            while (1) {
+                if (fgets(q, sizeof(q), stdin) == NULL)
+                    return;
+                q[strcspn(q, "\n")] = 0;
+                if (strcmp(q, "q") == 0 || strcmp(q, "Q") == 0)
+                    break;
+            }
         }
         else if (strcmp(input, "2") == 0 ||
                  strcmp(input, "snake") == 0 ||
                  strcmp(input, "pake") == 0) {
             launch_snake_game();
-        }
-        else if (strcmp(input, "3") == 0 ||
-                 strcmp(input, "wildbound") == 0 ||
-                 strcmp(input, "longiobiobor") == 0 ||
-                 strcmp(input, "longiobor") == 0) {
-            printf("\n[GAME] Wildbound nije implementiran.\n");
             printf("[GAME] Press 'q' to return.\n");
             while (1) {
                 if (fgets(q, sizeof(q), stdin) == NULL)
@@ -133,3 +135,4 @@ void GameSelectionScreen(void)
 {
     GameSelectionScreenWithDefault(NULL);
 }
+

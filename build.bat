@@ -1,18 +1,11 @@
 @echo off
 REM ============================================================
 REM  Lavander Kernel + games - Windows build script
-REM
-REM  Produces:
-REM    lavander.exe                    - the kernel
-REM    lavander_games\snake.game.exe   - the bundled snake game
-REM    lavander_games\tetris.game.exe  - the bundled tetris game
-REM
-REM  Tries MinGW gcc first, then MSVC (cl.exe).
 REM ============================================================
 
 setlocal
 
-set "SRCS=main.c config.c commands.c system.c monitor.c history.c parser.c process.c calculator.c notes.c todo.c firesystem.c sound_system_settings.c platform.c fs.c"
+set "SRCS=main.c config.c commands.c system.c monitor.c history.c parser.c process.c calculator.c notes.c todo.c firesystem.c platform.c fs.c PlanetSimulationForEducationalPurposes\PlanetSimulation.c"
 set "TARGET=lavander.exe"
 set "GAMEDIR=lavander_games"
 set "GAMESRC=games\snake_game.c platform.c"
@@ -27,7 +20,7 @@ where cl >NUL 2>&1
 if %errorlevel%==0 goto :msvc
 
 echo [BUILD] Nema compiler-a na putanji.
-echo         Instaliraj MinGW-w64 (https://www.mingw-w64.org) ili MSYS2,
+echo         Instaliraj MinGW-w64 (https://mingw-w64.org) ili MSYS2,
 echo         ili pokreni "x64 Native Tools Command Prompt for VS" za MSVC.
 exit /b 1
 
@@ -69,3 +62,4 @@ exit /b 0
 :failed
 echo [BUILD] Build failed.
 exit /b 1
+

@@ -14,6 +14,12 @@
 #include "fs.h"
 #include "ste.h"
 
+int ste_open(const char *arg){
+	(void)arg;
+	printf("[STE] Not Implemented yet.\n");
+	return 1;
+}
+
 /* ------------------------------------------------------------------ */
 /* State                                                               */
 /* ------------------------------------------------------------------ */

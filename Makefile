@@ -6,6 +6,7 @@
 #   make games      build only the games (lavander_games/)
 #   make run        build and start the kernel
 #   make clean      remove build output
+#   make planetsim  build only PlanetSimulation
 #
 # On Windows run this from MSYS2 / MinGW, or just use build.bat.
 
@@ -30,31 +31,27 @@ SRCS := main.c \
         notes.c \
         todo.c \
         firesystem.c \
-        sound_system_settings.c \
         platform.c \
-        fs.c
+        fs.c \
+        PlanetSimulationForEducationalPurposes/PlanetSimulation.c
 
-# The games only need the portability layer. Their sources live in games/,
-# so a plain "gcc *.c" build of the kernel never picks up a second main().
 GAME_SRCS   := games/snake_game.c platform.c
 TETRIS_SRCS := games/tetris_game.c platform.c
 
-# shell.c is the legacy single file version and is intentionally not built.
-
 ifeq ($(OS),Windows_NT)
-    TARGET     := lavander.exe
-    GAME       := lavander_games\snake.game.exe
-    TETRIS     := lavander_games\tetris.game.exe
-    LDLIBS     := -ladvapi32
+    TARGET      := lavander.exe
+    GAME        := lavander_games\snake.game.exe
+    TETRIS      := lavander_games\tetris.game.exe
+    LDLIBS      := -ladvapi32
     MKDIR_GAMES := cmd /C if not exist lavander_games mkdir lavander_games
-    RM         := cmd /C del /Q
+    RM          := cmd /C del /Q
 else
-    TARGET     := lavander
-    GAME       := lavander_games/snake.game
-    TETRIS     := lavander_games/tetris.game
-    LDLIBS     :=
+    TARGET      := lavander
+    GAME        := lavander_games/snake.game
+    TETRIS      := lavander_games/tetris.game
+    LDLIBS      := -lm
     MKDIR_GAMES := mkdir -p lavander_games
-    RM         := rm -f
+    RM          := rm -f
 endif
 
 .PHONY: all kernel games run clean
@@ -83,3 +80,4 @@ clean:
 	$(RM) $(TARGET)
 	$(RM) $(GAME)
 	$(RM) $(TETRIS)
+

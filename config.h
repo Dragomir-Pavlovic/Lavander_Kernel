@@ -33,6 +33,10 @@ int launch_tetris_game(void);
 
 void add_history(const char *command);
 
+/* Planet simulation for educational purposes */
+
+void psfep_start(void);
+
 int evaluate_expression(const char *input, double *result, int *division_by_zero);
 
 void process_command(const char *input, int *running);

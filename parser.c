@@ -61,9 +61,9 @@ void process_command(const char *input, int *running) {
         launch_tetris_game();
         bootScreen();
     }
-    else if (strcmp(input, "wildbound") == 0) {
-        GameSelectionScreenWithDefault(input);
-        bootScreen();
+    else if (strcmp(input, "psfep") == 0) {
+	psfep_start();
+	bootScreen();
     }
     else if (strcmp(input, "info") == 0) {
         char q_info[8];
@@ -72,12 +72,10 @@ void process_command(const char *input, int *running) {
         printf("███████████████████████████████████████████████████████\n");
         printf("█▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒█▒\n");
         printf("█▒                                                    █▒\n");  
-        printf("█▒ Project made by: Lavander Development Group        █▒\n");
-        printf("█▒ Developers:                                        █▒\n");
+        printf("█▒ Project made by: Dragomir Pavlovic                 █▒\n");
         printf("█▒ Developer: Dragomir Pavlovic                       █▒\n");
-        printf("█▒ Developer: Bogdan Barjaktarovic                    █▒\n");
-        printf("█▒ To contact us: lavander.dev.group@proton.me        █▒\n");
-        printf("█▒ Project: LAVANDER KERNEL AND CAT OS                █▒\n");
+        printf("█▒ To contact me: dragomirpavlovic20@gmail.com        █▒\n");
+        printf("█▒ Project: LAVANDER KERNEL                           █▒\n");
         printf("█▒ Purpose: Scientifical and educational use          █▒\n");
         printf("█▒ To exit press 'q'                                  █▒\n");
         printf("█▒                                                    █▒\n");
@@ -123,7 +121,7 @@ void process_command(const char *input, int *running) {
         printf(" ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒\n");
         for (int i = 0; i < 5; i++) {
         platform_sleep_ms(1000);
-        printf(".");
+        printf(" ");
         fflush(stdout);
     }
 
